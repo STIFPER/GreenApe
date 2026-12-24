@@ -184,6 +184,21 @@
         .hw-sway, .hw-float, .hw-glow, .hw-pulse, .hw-fog, .hw-eyes, .hw-idle, .hw-pupil { animation: none; }
       }
       /* ===== HALLOWEEN END ===== */
+      /* ===== XMAS START (ชั่วคราว) ===== */
+      @keyframes xmTwinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @keyframes xmSnow {
+        0% { transform: translate3d(0, -12px, 0); }
+        33% { transform: translate3d(14px, 33vh, 0); }
+        66% { transform: translate3d(-10px, 68vh, 0); }
+        100% { transform: translate3d(6px, 104vh, 0); }
+      }
+      .xm-bulb { animation: xmTwinkle 2.4s ease-in-out infinite; }
+      .xm-snow { position: absolute; top: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 4px rgba(255, 255, 255, 0.8); animation: xmSnow linear infinite both; }
+      @media (prefers-reduced-motion: reduce) {
+        .xm-bulb { animation: none; }
+        .xm-snow { display: none; }
+      }
+      /* ===== XMAS END ===== */
     </style>
   </head>
   <body class="antialiased font-bd selection:bg-[#c6dc3b] selection:text-black">
@@ -1980,6 +1995,147 @@
         );
       // ===== HALLOWEEN END =====
 
+      // ===== XMAS START =====
+      // ธีมคริสต์มาส (ชั่วคราว) — ลบบล็อกนี้ + จุดที่มีคอมเมนต์ "XMAS" + CSS บล็อก XMAS
+      // หรือตั้ง SHOW_XMAS = false เพื่อปิดทันที (ปิดเองอัตโนมัติหลัง XMAS_END)
+      // คอนเซ็ปต์: "Ape-mas" หมวกซานตาบนตัว F + หิมะ + ไฟราวสีแบรนด์
+      const XMAS_END = new Date("2027-01-04T00:00:00+07:00");
+      const SHOW_XMAS = new Date() < XMAS_END;
+
+      const XM_SVG = {
+        santa: `<svg viewBox="0 0 72 56" style="display:block;width:100%;height:auto"><path d="M8 42C12 18 28 6 44 8C58 10 64 22 66 36L55 32C54 36 52 40 50 43Z" fill="#d7263d" stroke="#1b1040" stroke-width="3" stroke-linejoin="round"/><path d="M44 8C38 14 34 22 34 30" fill="none" stroke="#1b1040" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/><rect x="3" y="39" width="52" height="13" rx="6.5" fill="#f5f0ff" stroke="#1b1040" stroke-width="3"/><circle cx="64" cy="39" r="7" fill="#f5f0ff" stroke="#1b1040" stroke-width="3"/></svg>`,
+        tree: `<svg viewBox="0 0 60 68" style="display:block;width:100%;height:auto"><rect x="25" y="54" width="10" height="11" fill="#8a5a2b" stroke="#1b1040" stroke-width="3"/><path d="M30 8L45 27H38L50 42H42L55 57H5L18 42H10L22 27H15Z" fill="#1f8f5f" stroke="#1b1040" stroke-width="3" stroke-linejoin="round"/><circle cx="26" cy="32" r="3" fill="#ffd54a"/><circle cx="37" cy="44" r="3" fill="#d7263d"/><circle cx="20" cy="50" r="3" fill="#c6dc3b"/><path d="M30 1L32.5 6L38 6.8L34 10.6L35 16L30 13.4L25 16L26 10.6L22 6.8L27.5 6Z" fill="#ffd54a" stroke="#1b1040" stroke-width="2" stroke-linejoin="round"/></svg>`,
+        gift: `<svg viewBox="0 0 60 60" style="display:block;width:100%;height:auto"><rect x="9" y="26" width="42" height="30" rx="3" fill="#d7263d" stroke="#1b1040" stroke-width="3"/><rect x="5" y="17" width="50" height="11" rx="3" fill="#e8465a" stroke="#1b1040" stroke-width="3"/><rect x="26" y="17" width="8" height="39" fill="#c6dc3b" stroke="#1b1040" stroke-width="2"/><path d="M30 17C22 2 10 8 17 14C20 17 30 17 30 17C30 17 40 17 43 14C50 8 38 2 30 17Z" fill="#c6dc3b" stroke="#1b1040" stroke-width="3" stroke-linejoin="round"/></svg>`,
+        moon: `<svg viewBox="0 0 64 64" style="display:block;width:100%;height:auto"><path d="M40 14C24 16 13 28 13 41C13 53 23 61 35 61C43 61 50 57 54 51C40 53 30 44 30 32C30 25 33 19 40 14Z" fill="#ffe066" stroke="#1b1040" stroke-width="3" stroke-linejoin="round"/><path d="M22 24C22 10 36 2 46 6C52 9 55 15 55 22L48 19C45 19 40 20 36 23Z" fill="#d7263d" stroke="#1b1040" stroke-width="3" stroke-linejoin="round"/><path d="M19 25L39 20" stroke="#1b1040" stroke-width="10" stroke-linecap="round"/><path d="M19 25L39 20" stroke="#f5f0ff" stroke-width="5" stroke-linecap="round"/><circle cx="55" cy="23" r="5" fill="#f5f0ff" stroke="#1b1040" stroke-width="2.5"/></svg>`,
+        star: `<svg viewBox="0 0 60 60" style="display:block;width:100%;height:auto"><path d="M30 4L37.5 21L56 23L42 35.5L46 54L30 44.5L14 54L18 35.5L4 23L22.5 21Z" fill="#ffd54a" stroke="#1b1040" stroke-width="3" stroke-linejoin="round"/></svg>`,
+      };
+
+      // หิมะเกาะบนหัวการ์ด (ทำซ้ำแนวนอน)
+      const XM_SNOWCAP_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 14" preserveAspectRatio="none"><path d="M0 0H48V5C44 5 43 11 37 11C31 11 31 6 24 6C18 6 18 13 11 13C5 13 5 5 0 5Z" fill="#f5f0ff"/></svg>`;
+      // สายไฟราวหนึ่งช่วง
+      const XM_WIRE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 20"><path d="M0 2Q28 18 56 2" fill="none" stroke="#1f8f5f" stroke-width="2"/></svg>`;
+      const XM_BULB_COLORS = ["#ff5a6e", "#c6dc3b", "#ffd54a", "#59d3ff"];
+
+      // ไอคอนข้างชื่อหัวหมวด
+      const XM_EMBLEM = {
+        sativa: "tree",
+        indica: "moon",
+        hybrid: "gift",
+        compound: "star",
+      };
+
+      const XmArt = ({ name, className, style }) =>
+        e("span", {
+          "aria-hidden": "true",
+          className,
+          style,
+          dangerouslySetInnerHTML: { __html: XM_SVG[name] },
+        });
+
+      const XmSnowCap = () =>
+        e("span", {
+          "aria-hidden": "true",
+          className: "absolute top-0 left-0 right-0 h-[11px] pointer-events-none",
+          style: {
+            backgroundImage: `url("data:image/svg+xml,${encodeURIComponent(XM_SNOWCAP_SVG)}")`,
+            backgroundRepeat: "repeat-x",
+            backgroundSize: "40px 11px",
+          },
+        });
+
+      const XmLights = () =>
+        e(
+          "div",
+          {
+            className:
+              "absolute top-0 inset-x-0 h-[30px] overflow-hidden flex justify-center",
+          },
+          Array.from({ length: 48 }, (_, i) => {
+            const color = XM_BULB_COLORS[i % XM_BULB_COLORS.length];
+            return e(
+              "span",
+              {
+                key: i,
+                className: "relative shrink-0 w-[56px] h-[30px]",
+                style: {
+                  backgroundImage: `url("data:image/svg+xml,${encodeURIComponent(XM_WIRE_SVG)}")`,
+                  backgroundSize: "56px 20px",
+                  backgroundRepeat: "no-repeat",
+                },
+              },
+              e("span", {
+                className: "absolute left-[25px] top-[8px] w-[6px] h-[4px] bg-[#1b1040]",
+              }),
+              e("span", {
+                className:
+                  "xm-bulb absolute left-[23px] top-[11px] w-[10px] h-[14px] rounded-full",
+                style: {
+                  background: color,
+                  boxShadow: `0 0 9px 2px ${color}`,
+                  animationDelay: `${(i % 4) * -0.6}s`,
+                },
+              }),
+            );
+          }),
+        );
+
+      const XmasSky = () =>
+        e(
+          "div",
+          {
+            "aria-hidden": "true",
+            className:
+              "absolute inset-x-0 top-0 h-[230px] overflow-hidden pointer-events-none",
+            style: {
+              background:
+                "radial-gradient(ellipse at 50% 0%, rgba(215,38,61,.28), transparent 62%)",
+            },
+          },
+          e(XmLights),
+        );
+
+      const XmasStrip = () =>
+        e(
+          "div",
+          {
+            "aria-hidden": "true",
+            className: "max-w-[1400px] mx-auto w-full px-4 my-4 flex items-end gap-3",
+          },
+          e("span", { className: "flex-1 h-px bg-[#ffd54a]/40 self-center" }),
+          e(XmArt, { name: "gift", className: "block w-8" }),
+          e(XmArt, { name: "tree", className: "block w-10" }),
+          e(XmArt, { name: "star", className: "block w-8" }),
+          e(XmArt, { name: "tree", className: "block w-10" }),
+          e(XmArt, { name: "gift", className: "block w-8" }),
+          e("span", { className: "flex-1 h-px bg-[#ffd54a]/40 self-center" }),
+        );
+      // หิมะชั้นหน้าสุด ตกทั้งจอต่อเนื่อง (ไม่บังการกด)
+      const XmasSnow = () =>
+        e(
+          "div",
+          {
+            "aria-hidden": "true",
+            className: "fixed inset-0 overflow-hidden pointer-events-none z-30",
+          },
+          Array.from({ length: 44 }, (_, i) => {
+            const size = 3 + (i % 4) * 1.3;
+            const dur = 8 + (i % 7) * 1.3;
+            return e("span", {
+              key: i,
+              className: "xm-snow",
+              style: {
+                left: `${(i * 56.98 + 3) % 100}%`,
+                width: size,
+                height: size,
+                opacity: 0.55 + (i % 3) * 0.15,
+                animationDuration: `${dur}s`,
+                animationDelay: `${-((i * 0.7549) % 1) * dur}s`,
+              },
+            });
+          }),
+        );
+      // ===== XMAS END =====
+
       const App = () => {
         const SHOW_COMPOUND_GENETICS = true;
         const [selectedProduct, setSelectedProduct] = useState(null);
@@ -2055,7 +2211,7 @@
             "div",
             {
               key: section.id,
-              className: `border rounded-2xl shadow-xl overflow-hidden flex flex-col mb-6 break-inside-avoid ${SHOW_HALLOWEEN ? "relative hw-glow" : ""} ${section.isCompound ? "border-[#c8c7c7]/30 shadow-[0_10px_30px_rgba(17,34,55,0.8)] bg-[#112237]" : SHOW_HALLOWEEN ? "border-[#c6dc3b]/35 bg-black/20 backdrop-blur-sm" : "border-white/20 bg-black/20 backdrop-blur-sm"}`,
+              className: `border rounded-2xl shadow-xl overflow-hidden flex flex-col mb-6 break-inside-avoid ${SHOW_HALLOWEEN ? "relative hw-glow" : ""} ${section.isCompound ? "border-[#c8c7c7]/30 shadow-[0_10px_30px_rgba(17,34,55,0.8)] bg-[#112237]" : SHOW_HALLOWEEN ? "border-[#c6dc3b]/35 bg-black/20 backdrop-blur-sm" : SHOW_XMAS ? "border-[#ffd54a]/35 bg-black/20 backdrop-blur-sm" : "border-white/20 bg-black/20 backdrop-blur-sm"}`,
             },
             e(BoxHeader, {
               title: section.title,
@@ -2068,14 +2224,23 @@
                       name: HW_EMBLEM[section.id],
                       className: "block w-6 shrink-0",
                     })
-                  : null,
+                  : // XMAS: ไอคอนข้างชื่อหมวด
+                    SHOW_XMAS && XM_EMBLEM[section.id]
+                    ? e(XmArt, {
+                        name: XM_EMBLEM[section.id],
+                        className: "block w-6 shrink-0",
+                      })
+                    : null,
               // HALLOWEEN: เมือกเขียวหยดจากหัวการ์ด
               deco: SHOW_HALLOWEEN
                 ? e(HwDrip, {
                     className:
                       "absolute left-0 right-0 -bottom-[16px] h-[16px] z-10",
                   })
-                : null,
+                : // XMAS: หิมะเกาะหัวการ์ด
+                  SHOW_XMAS
+                  ? e(XmSnowCap)
+                  : null,
             }),
             e(
               "div",
@@ -2096,6 +2261,9 @@
           { className: "min-h-screen flex flex-col pb-10 relative" },
           // HALLOWEEN: ฉากหลัง (ใยแมงมุม + ค้างคาวบิน)
           SHOW_HALLOWEEN && e(HalloweenSky),
+          // XMAS: ไฟราว หิมะตก
+          SHOW_XMAS && e(XmasSky),
+          SHOW_XMAS && e(XmasSnow),
           e(PromoModal, {
             isOpen: showPromoModal,
             onClose: () => setShowPromoModal(false),
@@ -2104,7 +2272,7 @@
           e(
             "header",
             {
-              className: `max-w-[1400px] mx-auto w-full px-4 pt-8 pb-6 text-center flex flex-col items-center justify-center gap-3${SHOW_HALLOWEEN ? " relative" : ""}`,
+              className: `max-w-[1400px] mx-auto w-full px-4 pt-8 pb-6 text-center flex flex-col items-center justify-center gap-3${SHOW_HALLOWEEN || SHOW_XMAS ? " relative" : ""}`,
             },
             // HALLOWEEN: ข้อความต้อนรับเหนือโลโก้
             SHOW_HALLOWEEN &&
@@ -2115,6 +2283,16 @@
                     "font-bd font-bold text-[10px] md:text-xs text-[#ff7518] uppercase tracking-[0.35em] -mb-1",
                 },
                 "Happy Ape-loween",
+              ),
+            // XMAS: ข้อความต้อนรับ
+            SHOW_XMAS &&
+              e(
+                "p",
+                {
+                  className:
+                    "relative font-bd font-bold text-[10px] md:text-xs text-[#ffd54a] uppercase tracking-[0.35em] mt-1",
+                },
+                "Merry Ape-mas",
               ),
             e("img", {
               src: "assets/Green Ape Logo.png",
@@ -2128,12 +2306,30 @@
                 className:
                   "font-bd font-black text-[40px] md:text-[48px] text-primary uppercase leading-none tracking-tight drop-shadow-lg text-primary",
               },
-              "FLOWER MENU",
+              // XMAS: หมวกซานตาบนตัว F
+              SHOW_XMAS
+                ? e(
+                    React.Fragment,
+                    null,
+                    e(
+                      "span",
+                      { className: "relative inline-block" },
+                      "FLOWER",
+                      e(XmArt, {
+                        name: "santa",
+                        className:
+                          "absolute block w-9 md:w-11 -left-[11px] md:-left-[13px] -top-[23px] md:-top-[28px] pointer-events-none",
+                        style: { transform: "rotate(-12deg)" },
+                      }),
+                    ),
+                    " MENU",
+                  )
+                : "FLOWER MENU",
             ),
             e(
               "p",
               {
-                className: `font-bd font-bold text-sm md:text-base uppercase tracking-[0.2em] px-6 py-1.5 rounded-full shadow-lg ${SHOW_HALLOWEEN ? "bg-[#ff7518] text-[#1b1040]" : "bg-tertiary text-white"}`,
+                className: `font-bd font-bold text-sm md:text-base uppercase tracking-[0.2em] px-6 py-1.5 rounded-full shadow-lg ${SHOW_HALLOWEEN ? "bg-[#ff7518] text-[#1b1040]" : SHOW_XMAS ? "bg-[#d7263d] text-white" : "bg-tertiary text-white"}`,
               },
               currentMonthYear,
             ),
@@ -2150,6 +2346,8 @@
           ),
           // HALLOWEEN: แถบคั่น
           SHOW_HALLOWEEN && e(HalloweenStrip),
+          // XMAS: แถบคั่น
+          SHOW_XMAS && e(XmasStrip),
           e(
             "section",
             { className: "max-w-[1400px] mx-auto w-full px-4" },
@@ -2167,6 +2365,8 @@
           ),
           // HALLOWEEN: แถบคั่นท้ายหน้า
           SHOW_HALLOWEEN && e(HalloweenStrip),
+          // XMAS: แถบคั่นท้ายหน้า
+          SHOW_XMAS && e(XmasStrip),
           !showPromoModal &&
             e(
               "button",

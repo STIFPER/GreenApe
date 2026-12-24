@@ -77,7 +77,7 @@ const App = () => {
   const renderSection = (section) => (
     <div
       key={section.id}
-      className={`border rounded-2xl shadow-xl overflow-hidden flex flex-col mb-6 break-inside-avoid ${SHOW_HALLOWEEN ? "relative hw-glow" : ""} ${section.isCompound ? "border-[#c8c7c7]/30 shadow-[0_10px_30px_rgba(17,34,55,0.8)] bg-[#112237]" : SHOW_HALLOWEEN ? "border-[#c6dc3b]/35 bg-black/20 backdrop-blur-sm" : "border-white/20 bg-black/20 backdrop-blur-sm"}`}
+      className={`border rounded-2xl shadow-xl overflow-hidden flex flex-col mb-6 break-inside-avoid ${SHOW_HALLOWEEN ? "relative hw-glow" : ""} ${section.isCompound ? "border-[#c8c7c7]/30 shadow-[0_10px_30px_rgba(17,34,55,0.8)] bg-[#112237]" : SHOW_HALLOWEEN ? "border-[#c6dc3b]/35 bg-black/20 backdrop-blur-sm" : SHOW_XMAS ? "border-[#ffd54a]/35 bg-black/20 backdrop-blur-sm" : "border-white/20 bg-black/20 backdrop-blur-sm"}`}
     >
       <BoxHeader
         title={section.title}
@@ -90,12 +90,21 @@ const App = () => {
               name={HW_EMBLEM[section.id]}
               className="block w-6 shrink-0"
             />
+          ) : SHOW_XMAS && XM_EMBLEM[section.id] ? (
+            // XMAS: ไอคอนข้างชื่อหมวด
+            <XmArt
+              name={XM_EMBLEM[section.id]}
+              className="block w-6 shrink-0"
+            />
           ) : null
         }
         // HALLOWEEN: เมือกเขียวหยดจากหัวการ์ด
         deco={
           SHOW_HALLOWEEN ? (
             <HwDrip className="absolute left-0 right-0 -bottom-[16px] h-[16px] z-10" />
+          ) : SHOW_XMAS ? (
+            // XMAS: หิมะเกาะหัวการ์ด
+            <XmSnowCap />
           ) : null
         }
       />
@@ -116,18 +125,27 @@ const App = () => {
     <div className="min-h-screen flex flex-col pb-10 relative">
       {/* HALLOWEEN: ฉากหลัง (ใยแมงมุม + ค้างคาวบิน) */}
       {SHOW_HALLOWEEN && <HalloweenSky />}
+      {/* XMAS: ไฟราว หิมะตก */}
+      {SHOW_XMAS && <XmasSky />}
+      {SHOW_XMAS && <XmasSnow />}
       <PromoModal
         isOpen={showPromoModal}
         onClose={() => setShowPromoModal(false)}
       />
 
       <header
-        className={`max-w-[1400px] mx-auto w-full px-4 pt-8 pb-6 text-center flex flex-col items-center justify-center gap-3${SHOW_HALLOWEEN ? " relative" : ""}`}
+        className={`max-w-[1400px] mx-auto w-full px-4 pt-8 pb-6 text-center flex flex-col items-center justify-center gap-3${SHOW_HALLOWEEN || SHOW_XMAS ? " relative" : ""}`}
       >
         {/* HALLOWEEN: ข้อความต้อนรับเหนือโลโก้ */}
         {SHOW_HALLOWEEN && (
           <p className="font-bd font-bold text-[10px] md:text-xs text-[#ff7518] uppercase tracking-[0.35em] -mb-1">
             Happy Ape-loween
+          </p>
+        )}
+        {/* XMAS: ข้อความต้อนรับ */}
+        {SHOW_XMAS && (
+          <p className="relative font-bd font-bold text-[10px] md:text-xs text-[#ffd54a] uppercase tracking-[0.35em] mt-1">
+            Merry Ape-mas
           </p>
         )}
         <img
@@ -136,10 +154,25 @@ const App = () => {
           className="h-8 md:h-10 w-auto max-w-[220px] object-contain drop-shadow-md hover:scale-105 transition-transform duration-300"
         />
         <h1 className="font-bd font-black text-[40px] md:text-[48px] text-primary uppercase leading-none tracking-tight drop-shadow-lg">
-          FLOWER MENU
+          {/* XMAS: หมวกซานตาบนตัว F */}
+          {SHOW_XMAS ? (
+            <>
+              <span className="relative inline-block">
+                FLOWER
+                <XmArt
+                  name="santa"
+                  className="absolute block w-9 md:w-11 -left-[11px] md:-left-[13px] -top-[23px] md:-top-[28px] pointer-events-none"
+                  style={{ transform: "rotate(-12deg)" }}
+                />
+              </span>{" "}
+              MENU
+            </>
+          ) : (
+            "FLOWER MENU"
+          )}
         </h1>
         <p
-          className={`font-bd font-bold text-sm md:text-base uppercase tracking-[0.2em] px-6 py-1.5 rounded-full shadow-lg ${SHOW_HALLOWEEN ? "bg-[#ff7518] text-[#1b1040]" : "bg-tertiary text-white"}`}
+          className={`font-bd font-bold text-sm md:text-base uppercase tracking-[0.2em] px-6 py-1.5 rounded-full shadow-lg ${SHOW_HALLOWEEN ? "bg-[#ff7518] text-[#1b1040]" : SHOW_XMAS ? "bg-[#d7263d] text-white" : "bg-tertiary text-white"}`}
         >
           {currentMonthYear}
         </p>
@@ -153,6 +186,8 @@ const App = () => {
 
       {/* HALLOWEEN: แถบคั่น */}
       {SHOW_HALLOWEEN && <HalloweenStrip />}
+      {/* XMAS: แถบคั่น */}
+      {SHOW_XMAS && <XmasStrip />}
 
       <section className="max-w-[1400px] mx-auto w-full px-4">
         <PartyPackPromo />
@@ -168,6 +203,8 @@ const App = () => {
 
       {/* HALLOWEEN: แถบคั่นท้ายหน้า */}
       {SHOW_HALLOWEEN && <HalloweenStrip />}
+      {/* XMAS: แถบคั่นท้ายหน้า */}
+      {SHOW_XMAS && <XmasStrip />}
 
       {!showPromoModal && (
         <button

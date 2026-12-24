@@ -109,3 +109,9 @@ Halloween decorations are pure add-ons (SVG vectors + CSS keyframes), isolated s
 - Concept "Ape-loween": brand-specific rather than generic Halloween clip-art — pumpkins/ghost/skull wearing the mascot's goggles, lime slime drips (page top + under each section header), green cauldron, hanging jungle vines, witch hat on the title, blinking glowing eyes, lime glow on cards. No bats/webs/spiders on purpose (client did not want it to look like The Dispensary's site).
 - Usage points are marked with `HALLOWEEN` comments in `index.html`, `App.js` and the components (`BoxHeader` gets `extra`/`deco` props, `StatusBadge` glow, `ProductCard` hover tint): header art, tappable "BOO!" pumpkins, section-card lime glow + emblem + slime drip, two divider strips.
 - **To remove after the festival:** delete the Halloween block, the CSS block, and each marked usage (or just leave the flag off). Follow the usual dual-source + deploy rules above.
+
+## 7. Christmas 2026 theme ("Ape-mas", temporary)
+
+- Switch: `SHOW_XMAS` (auto-false after `XMAS_END` = 2027-01-04 Bangkok time). Set to `false` to hide immediately.
+- Code: `components/christmas/Christmas.js` (JSX copy), the same block compiled inline in `index.html` between `XMAS START/END`, plus the `XMAS START/END` CSS block. Usage points are marked with `XMAS` comments in `index.html` and `App.js`.
+- Elements: string lights in the header, front-layer snow falling over the whole screen (fixed, `pointer-events: none`, z-30 so it stays under the Offers button and promo popup; client asked for it to overlap text), Santa hat on the "F" of FLOWER MENU (the client rejected mascot-face baubles, don't re-add them), "Merry Ape-mas" tagline, red date pill, snow caps and emblems on section headers, two divider strips. Strain rows are left untouched on purpose.
