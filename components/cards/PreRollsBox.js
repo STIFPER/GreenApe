@@ -1,5 +1,5 @@
 // กรอบรายชื่อ Pre-rolls ในเมนู (แบบเดียวกับ The Dispensary) เรียงชื่อสั้นไปยาว
-const preRollStrains = ["LEMON UPZ", "ROZY CAKE", "GRAPE SODA", "SWEET OCTANE", "PERMANENT MARKER"];
+const preRollStrains = ["LEMON UPZ", "GRAPE SODA", "ROZAY CAKE", "SWEET OCTANE", "PERMANENT MARKER"];
 
 const PreRollsBox = () => (
   <div className="border border-white/20 rounded-2xl shadow-xl overflow-hidden flex flex-col mb-6 break-inside-avoid bg-black/20 backdrop-blur-sm">
