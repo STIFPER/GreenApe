@@ -91,6 +91,8 @@ The client (Thai-speaking) periodically sends either:
 - A stock spreadsheet (`.xlsx`) with per-strain 1G/3.5G quantities (any positive number / "-" or "มี"/blank for in/out of stock) — treat quantity as irrelevant, only in-stock vs out-of-stock matters for `stock1`/`stock35`.
 - Ad-hoc chat instructions to add/remove/retag specific strains, sometimes with only partial details.
 
+**Strain of the Month = Buy 1 Get 1** (confirmed 2026-12-29): when the client sends a monthly list, set `tags: ["BUY 1 GET 1"]` on those strains and remove it from the previous month's, in both `index.html` and `data/products.js`. January 2027: Goofiez, Berry Boomstick, Cashew Sundae, Mango Sunset Haze.
+
 **When details are incomplete** (e.g. a brand-new strain given only a name and "NEW" tag, no THC/CBD/terpenes/category), don't guess — ask, or explicitly report back exactly which fields are missing and hold off adding that strain until they're supplied. This has been the working pattern throughout the project and the client responds well to it.
 
 **Before pushing, always recheck:** count strains visible vs. hidden and make sure the total matches what you'd expect from the running history of adds/removes — an arithmetic check like "18 visible + 6 hidden = 24 total" has caught mistakes before and is worth doing every time.

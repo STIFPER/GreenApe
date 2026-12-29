@@ -15,7 +15,7 @@ const products = [
   {
     cat: "INDICA",
     name: "CASHEW SUNDAE",
-    tags: [],
+    tags: ["BUY 1 GET 1"],
     thc: "19-24%",
     cbd: "0%-<1%",
     p1: "฿350",
@@ -89,7 +89,7 @@ const products = [
   {
     cat: "SATIVA",
     name: "BERRY BOOMSTICK",
-    tags: [],
+    tags: ["BUY 1 GET 1"],
     thc: "21-23%",
     cbd: "<1%",
     p1: "฿350",
@@ -125,7 +125,7 @@ const products = [
   {
     cat: "SATIVA",
     name: "MANGO SUNSET HAZE",
-    tags: [],
+    tags: ["BUY 1 GET 1"],
     thc: "20-24%",
     cbd: "0%",
     p1: "฿350",
@@ -348,7 +348,7 @@ const products = [
     cat: "COMPOUND_GENETICS",
     type: "INDICA",
     name: "GOOFIEZ",
-    tags: [],
+    tags: ["BUY 1 GET 1"],
     thc: "23-25%",
     cbd: "0%",
     p1: "฿700",
