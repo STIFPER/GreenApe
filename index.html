@@ -199,6 +199,16 @@
         .xm-snow { display: none; }
       }
       /* ===== XMAS END ===== */
+      /* ===== NEWYEAR START (ชั่วคราว) ===== */
+      @keyframes nyBurst { 0% { transform: scale(0.15); opacity: 0; } 15% { opacity: 1; } 70% { opacity: 0.9; } 100% { transform: scale(1.1); opacity: 0; } }
+      @keyframes nyFall { 0% { transform: translate3d(0, -14px, 0) rotate(0deg); } 50% { transform: translate3d(16px, 50vh, 0) rotate(360deg); } 100% { transform: translate3d(-6px, 104vh, 0) rotate(720deg); } }
+      .ny-burst { position: absolute; animation: nyBurst 3.2s ease-out infinite both; }
+      .ny-confetti { position: absolute; top: 0; animation: nyFall linear infinite both; }
+      @media (prefers-reduced-motion: reduce) {
+        .ny-burst { animation: none; opacity: 0.6; }
+        .ny-confetti { display: none; }
+      }
+      /* ===== NEWYEAR END ===== */
     </style>
   </head>
   <body class="antialiased font-bd selection:bg-[#c6dc3b] selection:text-black">
@@ -258,7 +268,7 @@
           p1: "฿350",
           p35: "฿1,100",
           stock1: false,
-          stock35: true,
+          stock35: false,
           terpenes: ["MYRCENE (MUSK)", "TERPINEOL (BERRY)"],
         },
         {
@@ -343,7 +353,7 @@
           cbd: "0%",
           p1: "฿350",
           p35: "฿1,100",
-          stock1: true,
+          stock1: false,
           stock35: true,
           terpenes: ["MYRCENE (MANGO)", "LIMONENE (LEMON)"],
         },
@@ -391,8 +401,8 @@
           cbd: "<1%",
           p1: "฿350",
           p35: "฿1,100",
-          stock1: true,
-          stock35: true,
+          stock1: false,
+          stock35: false,
           terpenes: ["LIMONENE (CITRUS)", "MYRCENE (BERRY)"],
         },
         {
@@ -477,7 +487,7 @@
           cbd: "0%",
           p1: "฿350",
           p35: "฿1,100",
-          stock1: true,
+          stock1: false,
           stock35: false,
           terpenes: ["MYRCENE (HERBAL)", "CARYOPHYLLENE (PEPPER)"],
         },
@@ -553,7 +563,7 @@
           cbd: "0%",
           p1: "฿700",
           p35: "฿2,500",
-          stock1: true,
+          stock1: false,
           stock35: true,
           terpenes: ["LIMONENE (LEMON)", "CARYOPHYLLENE (SPICE)"],
         },
@@ -1288,6 +1298,38 @@
         );
 
       // อัปเดต Path รูปภาพ preolls-greenape.png ให้อยู่ในโฟลเดอร์ assets/
+      const preRollStrains = ["LEMON UPZ", "ROZY CAKE", "GRAPE SODA", "SWEET OCTANE", "PERMANENT MARKER"];
+
+      // กรอบรายชื่อ Pre-rolls ในเมนู (แบบเดียวกับ The Dispensary)
+      const PreRollsBox = () =>
+        e(
+          "div",
+          {
+            className:
+              "border border-white/20 rounded-2xl shadow-xl overflow-hidden flex flex-col mb-6 break-inside-avoid bg-black/20 backdrop-blur-sm",
+          },
+          e(BoxHeader, {
+            title: "PRE-ROLLS",
+            bgColor: "#3d8fab",
+            deco: SHOW_NY ? e(NyFringe) : SHOW_XMAS ? e(XmSnowCap) : null, // NEWYEAR
+          }),
+          e(
+            "div",
+            { className: "p-3 grid grid-cols-2 auto-rows-fr gap-2" },
+            preRollStrains.map((name) =>
+              e(
+                "div",
+                {
+                  key: name,
+                  className: "bg-white/5 border border-white/10 rounded-lg min-h-[48px] px-3 py-2 flex items-center gap-2",
+                },
+                e("span", { className: "text-primary text-xs shrink-0" }, "●"),
+                e("span", { className: "font-bd font-black text-sm md:text-base text-white uppercase leading-tight" }, name),
+              ),
+            ),
+          ),
+        );
+
       const PreRollsPromo = () =>
         e(
           "div",
@@ -1995,12 +2037,103 @@
         );
       // ===== HALLOWEEN END =====
 
+      // ===== NEWYEAR START =====
+      // ธีมปีใหม่ (ชั่วคราว) — ลบบล็อกนี้ + จุดที่มีคอมเมนต์ "NEWYEAR" + CSS บล็อก NEWYEAR
+      // เปิดเอง 1 ม.ค. 2027 และปิดเองหลัง NY_END (เวลาไทย) · ดูก่อนได้ด้วย ?preview=newyear
+      const NY_START = new Date("2027-01-01T00:00:00+07:00");
+      const NY_END = new Date("2027-01-08T00:00:00+07:00");
+      const NY_PREVIEW = new URLSearchParams(window.location.search).get("preview") === "newyear";
+      const SITE_NOW = NY_PREVIEW ? NY_START : new Date();
+      const SHOW_NY = SITE_NOW >= NY_START && SITE_NOW < NY_END;
+
+      const NY_COLORS = ["#ffd54a", "#e8246e", "#c6dc3b", "#59d3ff"];
+      const NY_SVG = {
+        hat: `<svg viewBox="0 0 60 64" style="display:block;width:100%;height:auto"><path d="M30 8L52 56H8Z" fill="#e8246e" stroke="#1b1040" stroke-width="3" stroke-linejoin="round"/><path d="M23 23L40 30M16 38L46 49" stroke="#ffd54a" stroke-width="6" stroke-linecap="round"/><rect x="5" y="52" width="50" height="9" rx="4.5" fill="#c6dc3b" stroke="#1b1040" stroke-width="3"/><circle cx="30" cy="8" r="6.5" fill="#ffd54a" stroke="#1b1040" stroke-width="3"/></svg>`,
+        popper: `<svg viewBox="0 0 60 60" style="display:block;width:100%;height:auto"><path d="M5 55L19 22L38 41Z" fill="#ffd54a" stroke="#1b1040" stroke-width="3" stroke-linejoin="round"/><path d="M13 37L25 49" stroke="#e8246e" stroke-width="5"/><path d="M30 24C31 16 38 17 37 9M37 31C44 29 45 36 54 33" fill="none" stroke="#c6dc3b" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="15" r="4" fill="#e8246e"/><circle cx="52" cy="47" r="3.5" fill="#59d3ff"/><circle cx="24" cy="8" r="3.5" fill="#59d3ff"/></svg>`,
+        balloon: `<svg viewBox="0 0 48 64" style="display:block;width:100%;height:auto"><ellipse cx="24" cy="23" rx="19" ry="21" fill="#59d3ff" stroke="#1b1040" stroke-width="3"/><path d="M24 44L20 50H28Z" fill="#59d3ff" stroke="#1b1040" stroke-width="3" stroke-linejoin="round"/><path d="M24 50C16 55 32 58 24 63" fill="none" stroke="#f5f0ff" stroke-width="2"/><path d="M13 18C14 12 18 9 22 8" fill="none" stroke="#f5f0ff" stroke-width="4" stroke-linecap="round"/></svg>`,
+        burst: `<svg viewBox="0 0 60 60" style="display:block;width:100%;height:auto"><g stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M30 4V18M30 42V56M4 30H18M42 30H56M11.5 11.5L21 21M39 39L48.5 48.5M48.5 11.5L39 21M21 39L11.5 48.5"/></g><circle cx="30" cy="30" r="4" fill="currentColor"/></svg>`,
+      };
+      const NY_EMBLEM = { sativa: "popper", indica: "balloon", hybrid: "burst", compound: "popper" };
+
+      const NyArt = ({ name, className, style }) =>
+        e("span", { "aria-hidden": "true", className, style, dangerouslySetInnerHTML: { __html: NY_SVG[name] } });
+
+      // พู่กระดาษฟอยล์บนหัวการ์ด
+      const NY_FRINGE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 10" preserveAspectRatio="none"><path d="M0 0H12L6 10Z" fill="#ffd54a"/><path d="M12 0H24L18 10Z" fill="#e8246e"/><path d="M24 0H36L30 10Z" fill="#c6dc3b"/><path d="M36 0H48L42 10Z" fill="#59d3ff"/></svg>`;
+      const NyFringe = () =>
+        e("span", {
+          "aria-hidden": "true",
+          className: "absolute top-0 left-0 right-0 h-[9px] pointer-events-none",
+          style: {
+            backgroundImage: `url("data:image/svg+xml,${encodeURIComponent(NY_FRINGE_SVG)}")`,
+            backgroundRepeat: "repeat-x",
+            backgroundSize: "44px 9px",
+          },
+        });
+
+      // พลุด้านหลังหัวเว็บ: [ซ้าย%, บน px, ขนาด px]
+      const NY_BURSTS = [[6, 30, 74], [20, 122, 46], [30, 18, 38], [66, 24, 44], [78, 110, 56], [89, 36, 78]];
+      const NewYearSky = () =>
+        e(
+          "div",
+          {
+            "aria-hidden": "true",
+            className: "absolute inset-x-0 top-0 h-[230px] overflow-hidden pointer-events-none",
+            style: { background: "radial-gradient(ellipse at 50% 0%, rgba(255,213,74,.22), transparent 62%)" },
+          },
+          NY_BURSTS.map(([left, top, size], i) =>
+            e(NyArt, {
+              key: i,
+              name: "burst",
+              className: "ny-burst",
+              style: { left: `${left}%`, top, width: size, color: NY_COLORS[i % 4], animationDelay: `${i * -0.55}s` },
+            }),
+          ),
+        );
+
+      // กระดาษโปรยชั้นหน้าสุด (ไม่บังการกด)
+      const NewYearConfetti = () =>
+        e(
+          "div",
+          { "aria-hidden": "true", className: "fixed inset-0 overflow-hidden pointer-events-none z-30" },
+          Array.from({ length: 36 }, (_, i) => {
+            const dur = 8 + (i % 7) * 1.3;
+            return e("span", {
+              key: i,
+              className: "ny-confetti",
+              style: {
+                left: `${(i * 56.98 + 3) % 100}%`,
+                width: 5 + (i % 3),
+                height: 9 + (i % 4),
+                background: NY_COLORS[i % 4],
+                opacity: 0.85,
+                animationDuration: `${dur}s`,
+                animationDelay: `${-((i * 0.7549) % 1) * dur}s`,
+              },
+            });
+          }),
+        );
+
+      const NewYearStrip = () =>
+        e(
+          "div",
+          { "aria-hidden": "true", className: "max-w-[1400px] mx-auto w-full px-4 my-4 flex items-center gap-3" },
+          e("span", { className: "flex-1 h-px bg-[#ffd54a]/40" }),
+          e(NyArt, { name: "balloon", className: "block w-6" }),
+          e(NyArt, { name: "popper", className: "block w-9" }),
+          e("span", { className: "font-bd font-black text-2xl text-[#ffd54a] tracking-widest" }, "2027"),
+          e(NyArt, { name: "popper", className: "block w-9 -scale-x-100" }),
+          e(NyArt, { name: "balloon", className: "block w-6" }),
+          e("span", { className: "flex-1 h-px bg-[#ffd54a]/40" }),
+        );
+      // ===== NEWYEAR END =====
+
       // ===== XMAS START =====
       // ธีมคริสต์มาส (ชั่วคราว) — ลบบล็อกนี้ + จุดที่มีคอมเมนต์ "XMAS" + CSS บล็อก XMAS
       // หรือตั้ง SHOW_XMAS = false เพื่อปิดทันที (ปิดเองอัตโนมัติหลัง XMAS_END)
       // คอนเซ็ปต์: "Ape-mas" หมวกซานตาบนตัว F + หิมะ + ไฟราวสีแบรนด์
       const XMAS_END = new Date("2027-01-04T00:00:00+07:00");
-      const SHOW_XMAS = new Date() < XMAS_END;
+      const SHOW_XMAS = !SHOW_NY && new Date() < XMAS_END; // NEWYEAR: ธีมปีใหม่มาแทน
 
       const XM_SVG = {
         santa: `<svg viewBox="0 0 72 56" style="display:block;width:100%;height:auto"><path d="M8 42C12 18 28 6 44 8C58 10 64 22 66 36L55 32C54 36 52 40 50 43Z" fill="#d7263d" stroke="#1b1040" stroke-width="3" stroke-linejoin="round"/><path d="M44 8C38 14 34 22 34 30" fill="none" stroke="#1b1040" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/><rect x="3" y="39" width="52" height="13" rx="6.5" fill="#f5f0ff" stroke="#1b1040" stroke-width="3"/><circle cx="64" cy="39" r="7" fill="#f5f0ff" stroke="#1b1040" stroke-width="3"/></svg>`,
@@ -2155,7 +2288,7 @@
           "NOVEMBER",
           "DECEMBER",
         ];
-        const currentDate = new Date();
+        const currentDate = SITE_NOW; // NEWYEAR: โหมดดูก่อนใช้วันที่ 1 ม.ค.
         const currentMonthYear = `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
 
         const stockRank = (p) => {
@@ -2213,7 +2346,7 @@
             "div",
             {
               key: section.id,
-              className: `border rounded-2xl shadow-xl overflow-hidden flex flex-col mb-6 break-inside-avoid ${SHOW_HALLOWEEN ? "relative hw-glow" : ""} ${section.isCompound ? "border-[#c8c7c7]/30 shadow-[0_10px_30px_rgba(17,34,55,0.8)] bg-[#112237]" : SHOW_HALLOWEEN ? "border-[#c6dc3b]/35 bg-black/20 backdrop-blur-sm" : SHOW_XMAS ? "border-[#ffd54a]/35 bg-black/20 backdrop-blur-sm" : "border-white/20 bg-black/20 backdrop-blur-sm"}`,
+              className: `border rounded-2xl shadow-xl overflow-hidden flex flex-col mb-6 break-inside-avoid ${SHOW_HALLOWEEN ? "relative hw-glow" : ""} ${section.isCompound ? "border-[#c8c7c7]/30 shadow-[0_10px_30px_rgba(17,34,55,0.8)] bg-[#112237]" : SHOW_HALLOWEEN ? "border-[#c6dc3b]/35 bg-black/20 backdrop-blur-sm" : SHOW_XMAS || SHOW_NY ? "border-[#ffd54a]/35 bg-black/20 backdrop-blur-sm" : "border-white/20 bg-black/20 backdrop-blur-sm"}`,
             },
             e(BoxHeader, {
               title: section.title,
@@ -2226,7 +2359,10 @@
                       name: HW_EMBLEM[section.id],
                       className: "block w-6 shrink-0",
                     })
-                  : // XMAS: ไอคอนข้างชื่อหมวด
+                  : // NEWYEAR: ไอคอนข้างชื่อหมวด
+                    SHOW_NY && NY_EMBLEM[section.id]
+                    ? e(NyArt, { name: NY_EMBLEM[section.id], className: "block w-6 shrink-0 text-white" })
+                    : // XMAS: ไอคอนข้างชื่อหมวด
                     SHOW_XMAS && XM_EMBLEM[section.id]
                     ? e(XmArt, {
                         name: XM_EMBLEM[section.id],
@@ -2239,7 +2375,9 @@
                     className:
                       "absolute left-0 right-0 -bottom-[16px] h-[16px] z-10",
                   })
-                : // XMAS: หิมะเกาะหัวการ์ด
+                : SHOW_NY // NEWYEAR: พู่ฟอยล์บนหัวการ์ด
+                  ? e(NyFringe)
+                  : // XMAS: หิมะเกาะหัวการ์ด
                   SHOW_XMAS
                   ? e(XmSnowCap)
                   : null,
@@ -2266,6 +2404,9 @@
           // XMAS: ไฟราว หิมะตก
           SHOW_XMAS && e(XmasSky),
           SHOW_XMAS && e(XmasSnow),
+          // NEWYEAR: พลุและกระดาษโปรย
+          SHOW_NY && e(NewYearSky),
+          SHOW_NY && e(NewYearConfetti),
           e(PromoModal, {
             isOpen: showPromoModal,
             onClose: () => setShowPromoModal(false),
@@ -2274,7 +2415,7 @@
           e(
             "header",
             {
-              className: `max-w-[1400px] mx-auto w-full px-4 pt-8 pb-6 text-center flex flex-col items-center justify-center gap-3${SHOW_HALLOWEEN || SHOW_XMAS ? " relative" : ""}`,
+              className: `max-w-[1400px] mx-auto w-full px-4 pt-8 pb-6 text-center flex flex-col items-center justify-center gap-3${SHOW_HALLOWEEN || SHOW_XMAS || SHOW_NY ? " relative" : ""}`,
             },
             // HALLOWEEN: ข้อความต้อนรับเหนือโลโก้
             SHOW_HALLOWEEN &&
@@ -2285,6 +2426,13 @@
                     "font-bd font-bold text-[10px] md:text-xs text-[#ff7518] uppercase tracking-[0.35em] -mb-1",
                 },
                 "Happy Ape-loween",
+              ),
+            // NEWYEAR: ข้อความต้อนรับ
+            SHOW_NY &&
+              e(
+                "p",
+                { className: "relative font-bd font-bold text-xs md:text-sm text-[#ffd54a] uppercase tracking-[0.35em] mt-1" },
+                "Happy Ape New Year",
               ),
             // XMAS: ข้อความต้อนรับ
             SHOW_XMAS &&
@@ -2309,7 +2457,24 @@
                   "font-bd font-black text-[40px] md:text-[48px] text-primary uppercase leading-none tracking-tight drop-shadow-lg text-primary",
               },
               // XMAS: หมวกซานตาบนตัว F
-              SHOW_XMAS
+              // NEWYEAR: หมวกปาร์ตี้บนตัว F
+              SHOW_NY
+                ? e(
+                    React.Fragment,
+                    null,
+                    e(
+                      "span",
+                      { className: "relative inline-block" },
+                      "FLOWER",
+                      e(NyArt, {
+                        name: "hat",
+                        className: "absolute block w-7 md:w-8 -left-[9px] md:-left-[11px] -top-[22px] md:-top-[26px] pointer-events-none",
+                        style: { transform: "rotate(-18deg)" },
+                      }),
+                    ),
+                    " MENU",
+                  )
+                : SHOW_XMAS
                 ? e(
                     React.Fragment,
                     null,
@@ -2331,7 +2496,7 @@
             e(
               "p",
               {
-                className: `font-bd font-bold text-sm md:text-base uppercase tracking-[0.2em] px-6 py-1.5 rounded-full shadow-lg ${SHOW_HALLOWEEN ? "bg-[#ff7518] text-[#1b1040]" : SHOW_XMAS ? "bg-[#d7263d] text-white" : "bg-tertiary text-white"}`,
+                className: `font-bd font-bold text-sm md:text-base uppercase tracking-[0.2em] px-6 py-1.5 rounded-full shadow-lg ${SHOW_HALLOWEEN ? "bg-[#ff7518] text-[#1b1040]" : SHOW_XMAS ? "bg-[#d7263d] text-white" : SHOW_NY ? "bg-[#ffd54a] text-[#1b1040]" : "bg-tertiary text-white"}`,
               },
               currentMonthYear,
             ),
@@ -2345,11 +2510,13 @@
                 "max-w-[1400px] mx-auto w-full px-4 mb-4 md:columns-2 md:gap-6",
             },
             activeSections.map(renderSection),
+            e(PreRollsBox),
           ),
           // HALLOWEEN: แถบคั่น
           SHOW_HALLOWEEN && e(HalloweenStrip),
           // XMAS: แถบคั่น
           SHOW_XMAS && e(XmasStrip),
+          SHOW_NY && e(NewYearStrip), // NEWYEAR
           e(
             "section",
             { className: "max-w-[1400px] mx-auto w-full px-4" },
@@ -2369,6 +2536,7 @@
           SHOW_HALLOWEEN && e(HalloweenStrip),
           // XMAS: แถบคั่นท้ายหน้า
           SHOW_XMAS && e(XmasStrip),
+          SHOW_NY && e(NewYearStrip), // NEWYEAR
           !showPromoModal &&
             e(
               "button",

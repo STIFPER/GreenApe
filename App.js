@@ -20,7 +20,7 @@ const App = () => {
     "NOVEMBER",
     "DECEMBER",
   ];
-  const currentDate = new Date();
+  const currentDate = SITE_NOW; // NEWYEAR
   const currentMonthYear = `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
 
   // อันดับความสำคัญ: มีครบทั้ง 1G/3.5G ก่อน > มีแค่ 1G > มีแค่ 3.5G
@@ -79,7 +79,7 @@ const App = () => {
   const renderSection = (section) => (
     <div
       key={section.id}
-      className={`border rounded-2xl shadow-xl overflow-hidden flex flex-col mb-6 break-inside-avoid ${SHOW_HALLOWEEN ? "relative hw-glow" : ""} ${section.isCompound ? "border-[#c8c7c7]/30 shadow-[0_10px_30px_rgba(17,34,55,0.8)] bg-[#112237]" : SHOW_HALLOWEEN ? "border-[#c6dc3b]/35 bg-black/20 backdrop-blur-sm" : SHOW_XMAS ? "border-[#ffd54a]/35 bg-black/20 backdrop-blur-sm" : "border-white/20 bg-black/20 backdrop-blur-sm"}`}
+      className={`border rounded-2xl shadow-xl overflow-hidden flex flex-col mb-6 break-inside-avoid ${SHOW_HALLOWEEN ? "relative hw-glow" : ""} ${section.isCompound ? "border-[#c8c7c7]/30 shadow-[0_10px_30px_rgba(17,34,55,0.8)] bg-[#112237]" : SHOW_HALLOWEEN ? "border-[#c6dc3b]/35 bg-black/20 backdrop-blur-sm" : SHOW_XMAS || SHOW_NY ? "border-[#ffd54a]/35 bg-black/20 backdrop-blur-sm" : "border-white/20 bg-black/20 backdrop-blur-sm"}`}
     >
       <BoxHeader
         title={section.title}
@@ -92,6 +92,9 @@ const App = () => {
               name={HW_EMBLEM[section.id]}
               className="block w-6 shrink-0"
             />
+          ) : SHOW_NY && NY_EMBLEM[section.id] ? (
+            // NEWYEAR: ไอคอนข้างชื่อหมวด
+            <NyArt name={NY_EMBLEM[section.id]} className="block w-6 shrink-0 text-white" />
           ) : SHOW_XMAS && XM_EMBLEM[section.id] ? (
             // XMAS: ไอคอนข้างชื่อหมวด
             <XmArt
@@ -104,6 +107,9 @@ const App = () => {
         deco={
           SHOW_HALLOWEEN ? (
             <HwDrip className="absolute left-0 right-0 -bottom-[16px] h-[16px] z-10" />
+          ) : SHOW_NY ? (
+            // NEWYEAR: พู่ฟอยล์บนหัวการ์ด
+            <NyFringe />
           ) : SHOW_XMAS ? (
             // XMAS: หิมะเกาะหัวการ์ด
             <XmSnowCap />
@@ -127,6 +133,9 @@ const App = () => {
     <div className="min-h-screen flex flex-col pb-10 relative">
       {/* HALLOWEEN: ฉากหลัง (ใยแมงมุม + ค้างคาวบิน) */}
       {SHOW_HALLOWEEN && <HalloweenSky />}
+      {/* NEWYEAR: พลุและกระดาษโปรย */}
+      {SHOW_NY && <NewYearSky />}
+      {SHOW_NY && <NewYearConfetti />}
       {/* XMAS: ไฟราว หิมะตก */}
       {SHOW_XMAS && <XmasSky />}
       {SHOW_XMAS && <XmasSnow />}
@@ -136,12 +145,18 @@ const App = () => {
       />
 
       <header
-        className={`max-w-[1400px] mx-auto w-full px-4 pt-8 pb-6 text-center flex flex-col items-center justify-center gap-3${SHOW_HALLOWEEN || SHOW_XMAS ? " relative" : ""}`}
+        className={`max-w-[1400px] mx-auto w-full px-4 pt-8 pb-6 text-center flex flex-col items-center justify-center gap-3${SHOW_HALLOWEEN || SHOW_XMAS || SHOW_NY ? " relative" : ""}`}
       >
         {/* HALLOWEEN: ข้อความต้อนรับเหนือโลโก้ */}
         {SHOW_HALLOWEEN && (
           <p className="font-bd font-bold text-[10px] md:text-xs text-[#ff7518] uppercase tracking-[0.35em] -mb-1">
             Happy Ape-loween
+          </p>
+        )}
+        {/* NEWYEAR: ข้อความต้อนรับ */}
+        {SHOW_NY && (
+          <p className="relative font-bd font-bold text-xs md:text-sm text-[#ffd54a] uppercase tracking-[0.35em] mt-1">
+            Happy Ape New Year
           </p>
         )}
         {/* XMAS: ข้อความต้อนรับ */}
@@ -157,7 +172,20 @@ const App = () => {
         />
         <h1 className="font-bd font-black text-[40px] md:text-[48px] text-primary uppercase leading-none tracking-tight drop-shadow-lg">
           {/* XMAS: หมวกซานตาบนตัว F */}
-          {SHOW_XMAS ? (
+          {/* NEWYEAR: หมวกปาร์ตี้บนตัว F */}
+          {SHOW_NY ? (
+            <>
+              <span className="relative inline-block">
+                FLOWER
+                <NyArt
+                  name="hat"
+                  className="absolute block w-7 md:w-8 -left-[9px] md:-left-[11px] -top-[22px] md:-top-[26px] pointer-events-none"
+                  style={{ transform: "rotate(-18deg)" }}
+                />
+              </span>{" "}
+              MENU
+            </>
+          ) : SHOW_XMAS ? (
             <>
               <span className="relative inline-block">
                 FLOWER
@@ -174,7 +202,7 @@ const App = () => {
           )}
         </h1>
         <p
-          className={`font-bd font-bold text-sm md:text-base uppercase tracking-[0.2em] px-6 py-1.5 rounded-full shadow-lg ${SHOW_HALLOWEEN ? "bg-[#ff7518] text-[#1b1040]" : SHOW_XMAS ? "bg-[#d7263d] text-white" : "bg-tertiary text-white"}`}
+          className={`font-bd font-bold text-sm md:text-base uppercase tracking-[0.2em] px-6 py-1.5 rounded-full shadow-lg ${SHOW_HALLOWEEN ? "bg-[#ff7518] text-[#1b1040]" : SHOW_XMAS ? "bg-[#d7263d] text-white" : SHOW_NY ? "bg-[#ffd54a] text-[#1b1040]" : "bg-tertiary text-white"}`}
         >
           {currentMonthYear}
         </p>
@@ -184,12 +212,14 @@ const App = () => {
 
       <main className="max-w-[1400px] mx-auto w-full px-4 mb-4 md:columns-2 md:gap-6">
         {activeSections.map(renderSection)}
+        <PreRollsBox />
       </main>
 
       {/* HALLOWEEN: แถบคั่น */}
       {SHOW_HALLOWEEN && <HalloweenStrip />}
       {/* XMAS: แถบคั่น */}
       {SHOW_XMAS && <XmasStrip />}
+      {SHOW_NY && <NewYearStrip />}
 
       <section className="max-w-[1400px] mx-auto w-full px-4">
         <PartyPackPromo />
@@ -207,6 +237,7 @@ const App = () => {
       {SHOW_HALLOWEEN && <HalloweenStrip />}
       {/* XMAS: แถบคั่นท้ายหน้า */}
       {SHOW_XMAS && <XmasStrip />}
+      {SHOW_NY && <NewYearStrip />}
 
       {!showPromoModal && (
         <button

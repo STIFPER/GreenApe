@@ -2,7 +2,9 @@
 
 This file exists so any person or AI agent picking up this project — after a handoff, a break, or a new session with no prior context — can get productive immediately without re-discovering the gotchas below the hard way.
 
-**Live site / repo:** https://github.com/STIFPER/GreenApe (branch `main`)
+**Shop website (send this link to the owner):** https://greenape.pages.dev/
+
+**Repo:** https://github.com/STIFPER/GreenApe (branch `main`)
 
 ## 1. Critical: two copies of the app exist — you must edit both
 
@@ -88,6 +90,8 @@ See the `tagRank`/`stockRank`/`forMenu` functions — they exist twice (App.js a
 
 **Viewport is zoom-locked** (`user-scalable=no` in the `<meta viewport>` tag) at the client's explicit request — don't remove that when touching `<head>`.
 
+**Pre-roll strain names** live in the `preRollStrains` array (`index.html` and `components/cards/PreRollsBox.js`), shown in the PRE-ROLLS card inside the menu columns, like The Dispensary. Keep them sorted short → long name.
+
 ## 4. How the client sends updates
 
 The client (Thai-speaking) periodically sends either:
@@ -120,3 +124,9 @@ Halloween decorations are pure add-ons (SVG vectors + CSS keyframes), isolated s
 - Switch: `SHOW_XMAS` (auto-false after `XMAS_END` = 2027-01-04 Bangkok time). Set to `false` to hide immediately.
 - Code: `components/christmas/Christmas.js` (JSX copy), the same block compiled inline in `index.html` between `XMAS START/END`, plus the `XMAS START/END` CSS block. Usage points are marked with `XMAS` comments in `index.html` and `App.js`.
 - Elements: string lights in the header, front-layer snow falling over the whole screen (fixed, `pointer-events: none`, z-30 so it stays under the Offers button and promo popup; client asked for it to overlap text), Santa hat on the "F" of FLOWER MENU (the client rejected mascot-face baubles, don't re-add them), "Merry Ape-mas" tagline, red date pill, snow caps and emblems on section headers, two divider strips. Strain rows are left untouched on purpose.
+
+## 8. New Year 2027 theme ("Happy Ape New Year", temporary)
+
+- Switch: `SHOW_NY`, on from `NY_START` 2027-01-01 to `NY_END` 2027-01-08 (Bangkok time); it replaces the Christmas theme while on.
+- Preview any day with `?preview=newyear` (header month shows January 2027).
+- Code: `NEWYEAR START/END` blocks in `index.html` (script and CSS), usage points marked `NEWYEAR`; reading copy in `components/newyear/NewYear.js`.

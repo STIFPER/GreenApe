@@ -3,7 +3,7 @@
 // หรือตั้ง SHOW_XMAS = false เพื่อปิดทันที (ปิดเองอัตโนมัติหลัง XMAS_END)
 // คอนเซ็ปต์: "Ape-mas" หมวกซานตาบนตัว F + หิมะ + ไฟราวสีแบรนด์
 const XMAS_END = new Date("2027-01-04T00:00:00+07:00");
-const SHOW_XMAS = new Date() < XMAS_END;
+const SHOW_XMAS = !SHOW_NY && new Date() < XMAS_END; // NEWYEAR: ธีมปีใหม่มาแทน
 
 const XM_SVG = {
   santa: `<svg viewBox="0 0 72 56" style="display:block;width:100%;height:auto"><path d="M8 42C12 18 28 6 44 8C58 10 64 22 66 36L55 32C54 36 52 40 50 43Z" fill="#d7263d" stroke="#1b1040" stroke-width="3" stroke-linejoin="round"/><path d="M44 8C38 14 34 22 34 30" fill="none" stroke="#1b1040" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/><rect x="3" y="39" width="52" height="13" rx="6.5" fill="#f5f0ff" stroke="#1b1040" stroke-width="3"/><circle cx="64" cy="39" r="7" fill="#f5f0ff" stroke="#1b1040" stroke-width="3"/></svg>`,
