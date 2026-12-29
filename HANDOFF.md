@@ -73,7 +73,10 @@ Each strain object looks like:
 **Sort order within each category, top to bottom:**
 1. Strains tagged `"BEST SELLER"` (always first)
 2. Strains tagged `"NEW"` (always second, regardless of their own stock status)
-3. Everything else, ordered by stock completeness: both sizes in stock → only 1G → only 3.5G
+3. Everything else
+4. Strains tagged `"BUY 1 GET 1"` (bottom of their box)
+
+Within each group: both sizes in stock → only 1G → only 3.5G. Same ordering as The Dispensary menu (confirmed 2026-12-29); only design and prices differ.
 
 See the `tagRank`/`stockRank`/`forMenu` functions — they exist twice (App.js and index.html) and must stay in sync if the sort rule ever changes.
 

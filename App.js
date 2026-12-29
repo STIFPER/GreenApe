@@ -38,6 +38,8 @@ const App = () => {
     const tags = p.tags || [];
     if (tags.includes("BEST SELLER")) return 0;
     if (tags.includes("NEW")) return 1;
+    // Buy 1 Get 1 อยู่ล่างสุดของกล่อง เหมือนเมนู The Dispensary
+    if (tags.some((t) => t.includes("BUY 1"))) return 3;
     return 2;
   };
   const forMenu = (cat) =>
